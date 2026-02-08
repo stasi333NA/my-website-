@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cute Cats Universe 🌸</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --pink: #ff9ebb;
+            --light-pink: #ffe4ec;
+            --rose: #ffb6c1;
+            --blush: #ffc0cb;
+            --dark-pink: #e75480;
+            --white: #fff;
+            --soft-white: #fff5f7;
+            --text: #5a4a6e;
+            --light-text: #8a7a9e;
+            --shadow: 0 8px 25px rgba(255, 158, 187, 0.15);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fff5f7 0%, #ffe6ee 100%);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: var(--white);
+            box-shadow: 0 4px 20px rgba(255, 158, 187, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 15px 0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Dancing Script', cursive;
+            font-weight: 700;
+            font-size: 32px;
+            color: var(--dark-pink);
+        }
+
+        .logo-icon {
+            font-size: 28px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 16px;
+            padding: 8px 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--dark-pink);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--pink);
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            font-weight: 700;
+            color: var(--dark-pink);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(45deg, var(--dark-pink), var(--pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--light-text);
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+
+        .hero-animation {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 400px;
+            position: relative;
+        }
+
+        .cat-parade {
+            position: relative;
+            width: 350px;
+            height: 350px;
+        }
+
+        .cat-emoji {
+            position: absolute;
+            font-size: 90px;
+            filter: drop-shadow(0 0 15px rgba(255, 158, 187, 0.3));
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .cat1 { top: 0; left: 30px; animation-delay: 0s; }
+        .cat2 { top: 60px; right: 20px; animation-delay: 0.5s; }
+        .cat3 { bottom: 40px; left: 20px; animation-delay: 1s; }
+        .cat4 { bottom: 20px; right: 40px; animation-delay: 1.5s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(8deg); }
+        }
+
+        .sparkle {
+            position: absolute;
+            font-size: 24px;
+            opacity: 0;
+            animation: sparkle 2s infinite;
+        }
+
+        .sparkle:nth-child(5) { top: 50px; left: 100px; animation-delay: 0.2s; }
+        .sparkle:nth-child(6) { top: 150px; right: 80px; animation-delay: 0.8s; }
+        .sparkle:nth-child(7) { bottom: 100px; left: 150px; animation-delay: 1.4s; }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border-radius: 30px;
+            border: none;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--pink), var(--dark-pink));
+            color: var(--white);
+            box-shadow: 0 5px 15px rgba(231, 84, 128, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(231, 84, 128, 0.4);
+        }
+
+        /* Cats Gallery */
+        .gallery {
+            padding: 80px 0;
+            background: var(--soft-white);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            color: var(--dark-pink);
+            margin-bottom: 50px;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background: var(--pink);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .cats-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .cats-slider {
+            display: flex;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            gap: 30px;
+            padding: 20px 0 40px;
+        }
+
+        .cats-slider::-webkit-scrollbar {
+            display: none;
+        }
+
+        .cat-card {
+            min-width: 280px;
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .cat-card:hover {
+            transform: translateY(-10px) rotate(2deg);
+            box-shadow: 0 20px 40px rgba(255, 158, 187, 0.25);
+        }
+
+        .cat-avatar {
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--light-pink) 0%, var(--blush) 100%);
+            font-size: 120px;
+            animation: pulse 3s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        .cat-info {
+            padding: 25px;
+        }
+
+        .cat-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark-pink);
+            margin-bottom: 10px;
+        }
+
+        .cat-desc {
+            color: var(--light-text);
+            font-size: 14px;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .cat-traits {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .trait {
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .trait-pink {
+            background: var(--light-pink);
+            color: var(--dark-pink);
+        }
+
+        .trait-white {
+            background: var(--soft-white);
+            color: var(--pink);
+            border: 1px solid var(--light-pink);
+        }
+
+        .cat-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(45deg, var(--pink), var(--rose));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .cat-btn:hover {
+            background: linear-gradient(45deg, var(--dark-pink), var(--pink));
+            transform: scale(1.05);
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--white);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            border: none;
+            font-size: 20px;
+            color: var(--dark-pink);
+            z-index: 10;
+            transition: all 0.3s;
+        }
+
+        .slider-btn:hover {
+            background: var(--pink);
+            color: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .slider-btn.prev {
+            left: -25px;
+        }
+
+        .slider-btn.next {
+            right: -25px;
+        }
+
+        /* Fun Facts */
+        .facts {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .fact-card {
+            background: var(--soft-white);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+        }
+
+        .fact-card:hover {
+            transform: translateY(-5px) rotate(1deg);
+            box-shadow: 0 15px 35px rgba(255, 158, 187, 0.2);
+        }
+
+        .fact-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .fact-card h3 {
+            margin-bottom: 15px;
+            color: var(--dark-pink);
+            font-size: 20px;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--light-pink) 0%, #ffd6e7 100%);
+        }
+
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-icon {
+            font-size: 60px;
+            color: var(--pink);
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: 2px solid #e0e0e0;
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--pink);
+            box-shadow: 0 0 0 3px rgba(255, 158, 187, 0.1);
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .btn-block {
+            width: 100%;
+            padding: 16px;
+            font-size: 18px;
+            margin-top: 10px;
+        }
+
+        .form-note {
+            font-size: 14px;
+            color: var(--light-text);
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--pink), var(--rose));
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column ul li a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: white;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+
+        .social-icon:hover {
+            background: white;
+            color: var(--pink);
+            transform: translateY(-3px);
+        }
+
+        .cat-scroll {
+            font-size: 24px;
+            text-align: center;
+            margin: 30px 0;
+            animation: scroll 20s linear infinite;
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 15px 0;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+        }
+
+        /* Messages */
+        .message {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--dark-pink);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            display: none;
+            animation: slideIn 0.3s ease;
+            max-width: 300px;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .cat-parade {
+                width: 280px;
+                height: 280px;
+            }
+            
+            .cat-emoji {
+                font-size: 70px;
+            }
+            
+            .slider-btn.prev {
+                left: 10px;
+            }
+            
+            .slider-btn.next {
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-paw logo-icon"></i>
+                <span>Cute Cats Universe</span>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#gallery">Cats</a></li>
+                    <li><a href="#facts">Facts</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h1>Welcome to <span>Cute Cats Universe</span></h1>
+                <p>Discover the most adorable cats in the world! A pink paradise for cat lovers. Pure cuteness, endless joy!</p>
+                <button class="btn btn-primary" id="meowBtn">
+                    <i class="fas fa-volume-up"></i> Hear Meow!
+                </button>
+            </div>
+            
+            <div class="hero-animation">
+                <div class="cat-parade">
+                    <div class="cat-emoji cat1">😻</div>
+                    <div class="cat-emoji cat2">🐱</div>
+                    <div class="cat-emoji cat3">😸</div>
+                    <div class="cat-emoji cat4">🐈</div>
+                    <div class="sparkle">✨</div>
+                    <div class="sparkle">✨</div>
+                    <div class="sparkle">✨</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cats Gallery -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <h2 class="section-title">Meet Our Star Cats</h2>
+            <p style="text-align: center; color: var(--light-text); margin-bottom: 40px;">Click on any cat to send them virtual treats!</p>
+            
+            <div class="cats-container">
+                <button class="slider-btn prev" id="prevBtn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <div class="cats-slider" id="catsSlider">
+                    <!-- Cat 1 -->
+                    <div class="cat-card">
+                        <div class="cat-avatar">😻</div>
+                        <div class="cat-info">
+                            <h3 class="cat-name">Luna</h3>
+                            <p class="cat-desc">A fluffy Persian princess who loves naps and chin scratches. The queen of elegance!</p>
+                            <div class="cat-traits">
+                                <span class="trait trait-pink">Fluffy</span>
+                                <span class="trait trait-white">Elegant</span>
+                                <span class="trait trait-pink">Calm</span>
+                            </div>
+                            <button class="cat-btn treat-btn">
+                                <i class="fas fa-cookie-bite"></i> Give Treat
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Cat 2 -->
+                    <div class="cat-card">
+                        <div class="cat-avatar">😸</div>
+                        <div class="cat-info">
+                            <h3 class="cat-name">Mochi</h3>
+                            <p class="cat-desc">Playful Scottish Fold with adorable folded ears. Loves chasing toy mice!</p>
+                            <div class="cat-traits">
+                                <span class="trait trait-pink">Playful</span>
+                                <span class="trait trait-white">Friendly</span>
+                                <span class="trait trait-pink">Curious</span>
+                            </div>
+                            <button class="cat-btn treat-btn">
+                                <i class="fas fa-cookie-bite"></i> Give Treat
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Cat 3 -->
+                    <div class="cat-card">
+                        <div class="cat-avatar">🐱</div>
+                        <div class="cat-info">
+                            <h3 class="cat-name">Coco</h3>
+                            <p class="cat-desc">Mysterious Siamese beauty with striking blue eyes. Very vocal and affectionate!</p>
+                            <div class="cat-traits">
+                                <span class="trait trait-pink">Vocal</span>
+                                <span class="trait trait-white">Loyal</span>
+                                <span class="trait trait-pink">Smart</span>
+                            </div>
+                            <button class="cat-btn treat-btn">
+                                <i class="fas fa-cookie-bite"></i> Give Treat
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Cat 4 -->
+                    <div class="cat-card">
+                        <div class="cat-avatar">🐈</div>
+                        <div class="cat-info">
+                            <h3 class="cat-name">Ginger</h3>
+                            <p class="cat-desc">Adventurous orange tabby who explores every corner. Full of energy!</p>
+                            <div class="cat-traits">
+                                <span class="trait trait-pink">Adventurous</span>
+                                <span class="trait trait-white">Energetic</span>
+                                <span class="trait trait-pink">Brave</span>
+                            </div>
+                            <button class="cat-btn treat-btn">
+                                <i class="fas fa-cookie-bite"></i> Give Treat
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Cat 5 -->
+                    <div class="cat-card">
+                        <div class="cat-avatar">😽</div>
+                        <div class="cat-info">
+                            <h3 class="cat-name">Snowball</h3>
+                            <p class="cat-desc">White fluffy angel who loves cuddles. The sweetest cat you'll ever meet!</p>
+                            <div class="cat-traits">
+                                <span class="trait trait-pink">Cuddly</span>
+                                <span class="trait trait-white">Gentle</span>
+                                <span class="trait trait-pink">Sweet</span>
+                            </div>
+                            <button class="cat-btn treat-btn">
+                                <i class="fas fa-cookie-bite"></i> Give Treat
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="slider-btn next" id="nextBtn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fun Facts -->
+    <section class="facts" id="facts">
+        <div class="container">
+            <h2 class="section-title">Fun Cat Facts</h2>
+            
+            <div class="facts-grid">
+                <div class="fact-card">
+                    <div class="fact-icon">💤</div>
+                    <h3>Sleepy Heads</h3>
+                    <p>Cats sleep 12-16 hours a day. That's about 70% of their life!</p>
+                </div>
+                
+                <div class="fact-card">
+                    <div class="fact-icon">👃</div>
+                    <h3>Unique Noses</h3>
+                    <p>Every cat has a unique nose print, just like human fingerprints!</p>
+                </div>
+                
+                <div class="fact-card">
+                    <div class="fact-icon">🎵</div>
+                    <h3>Cat Music</h3>
+                    <p>There's special music composed for cats based on purring sounds!</p>
+                </div>
+                
+                <div class="fact-card">
+                    <div class="fact-icon">🏃</div>
+                    <h3>Super Fast</h3>
+                    <p>Cats can run up to 48 km/h in short bursts - faster than Usain Bolt!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container contact-container">
+            <div class="contact-icon">
+                <i class="fas fa-heart"></i>
+            </div>
+            <h2 class="section-title">Love Cats? Let's Chat!</h2>
+            <p style="color: var(--light-text); margin-bottom: 30px; max-width: 600px; margin: 0 auto 40px;">
+                Want to share cute cat photos or have questions about cats? Send us your email and we'll get back to you!
+            </p>
+            
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="email">Your Email *</label>
+                        <input type="email" id="email" class="form-control" placeholder="your.email@example.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" class="form-control" placeholder="Share cat stories, ask questions, or just say hello! 😺" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+                
+                <p class="form-note">
+                    We love hearing from fellow cat lovers! We'll respond within 24 hours. No spam, promise! 🐾
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Cute Cats Universe</h3>
+                    <p style="opacity: 0.9; margin-bottom: 20px;">A pink paradise for cat lovers worldwide. Sharing cuteness since 2023!</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-pinterest"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#gallery">Meet the Cats</a></li>
+                        <li><a href="#facts">Cat Facts</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Cat Resources</h3>
+                    <ul>
+                        <li><a href="#">Cat Care Tips</a></li>
+                        <li><a href="#">Best Cat Toys</a></li>
+                        <li><a href="#">Cat Breeds Guide</a></li>
+                        <li><a href="#">Adoption Info</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="cat-scroll">
+                🐱 😸 😻 🐈 🐾 🌸 🎀 💕 🐱 😸 😻 🐈 🐾 🌸 🎀 💕 🐱 😸 😻 🐈 🐾 🌸 🎀 💕
+            </div>
+            
+            <div class="copyright">
+                © 2023 Cute Cats Universe. All rights reserved. | Made with <i class="fas fa-heart" style="color: #ffc0cb;"></i> for cat lovers
+            </div>
+        </div>
+    </footer>
+
+    <!-- Message Box -->
+    <div class="message" id="messageBox"></div>
+
+    <script>
+        // DOM Elements
+        const meowBtn = document.getElementById('meowBtn');
+        const treatButtons = document.querySelectorAll('.treat-btn');
+        const messageBox = document.getElementById('messageBox');
+        const contactForm = document.getElementById('contactForm');
+        const catsSlider = document.getElementById('catsSlider');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        // Meow sounds messages
+        const meowMessages = [
+            "Meow! 😻 Thank you for visiting!",
+            "Purrrrr... 🐾 You're awesome!",
+            "Mrow! 🌸 Have a wonderful day!",
+            "Meow-meow! 🎀 You're the best!",
+            "Prrrrt! 💕 Sending kitty kisses!"
+        ];
+
+        // Cat treat responses
+        const treatResponses = [
+            "Thank you for the treat! 😽",
+            "Yummy! 🍪 Purrrfect!",
+            "Nom nom nom! 🐱 Delicious!",
+            "You're my favorite human! 😸",
+            "More treats please! 🐾"
+        ];
+
+        // Show message function
+        function showMessage(text, type = 'info') {
+            const colors = {
+                'info': 'linear-gradient(45deg, #ff9ebb, #e75480)',
+                'success': 'linear-gradient(45deg, #4CAF50, #45a049)',
+                'love': 'linear-gradient(45deg, #ff6b9d, #ff8fab)'
+            };
+            
+            messageBox.textContent = text;
+            messageBox.style.background = colors[type] || colors.info;
+            messageBox.style.display = 'block';
+            
+            setTimeout(() => {
+                messageBox.style.opacity = '0';
+                setTimeout(() => {
+                    messageBox.style.display = 'none';
+                    messageBox.style.opacity = '1';
+                }, 300);
+            }, 3000);
+        }
+
+        // Meow button click
+        if (meowBtn) {
+            meowBtn.addEventListener('click', function() {
+                const randomMessage = meowMessages[Math.floor(Math.random() * meowMessages.length)];
+                showMessage(randomMessage, 'info');
+                
+                // Button animation
+                this.style.transform = 'scale(0.9)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 200);
+                
+                // Play meow sound (simulated with console)
+                console.log("🔊 Meow! Meow! 🐱");
+                
+                // Create floating hearts
+                for (let i = 0; i < 5; i++) {
+                    createFloatingHeart();
+                }
+            });
+        }
+
+        // Treat buttons
+        treatButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const catCard = this.closest('.cat-card');
+                const catName = catCard.querySelector('.cat-name').textContent;
+                const randomResponse = treatResponses[Math.floor(Math.random() * treatResponses.length)];
+                
+                showMessage(`${catName}: ${randomResponse}`, 'love');
+                
+                // Button animation
+                const originalText = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-check"></i> Treat Sent!';
+                this.style.background = 'linear-gradient(45deg, #4CAF50, #45a049)';
+                
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                    this.style.background = 'linear-gradient(45deg, var(--pink), var(--rose))';
+                }, 1500);
+                
+                // Cat avatar animation
+                const avatar = catCard.querySelector('.cat-avatar');
+                avatar.style.animation = 'pulse 0.5s 3';
+                
+                // Create floating cookie
+                createFloatingCookie(catCard);
+            });
+        });
+
+        // Create floating heart animation
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '💗';
+            heart.style.position = 'fixed';
+            heart.style.fontSize = '24px';
+            heart.style.zIndex = '9999';
+            heart.style.pointerEvents = 'none';
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            heart.style.top = '100%';
+            heart.style.animation = `floatUp ${2 + Math.random()}s ease-out forwards`;
+            
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 2000);
+        }
+
+        // Create floating cookie animation
+        function createFloatingCookie(catCard) {
+            const cookie = document.createElement('div');
+            cookie.innerHTML = '🍪';
+            cookie.style.position = 'absolute';
+            cookie.style.fontSize = '20px';
+            cookie.style.zIndex = '10';
+            cookie.style.pointerEvents = 'none';
+            
+            const rect = catCard.getBoundingClientRect();
+            cookie.style.left = '50%';
+            cookie.style.top = '50%';
+            cookie.style.transform = 'translate(-50%, -50%)';
+            cookie.style.animation = `cookieFloat 1.5s ease-out forwards`;
+            
+            catCard.appendChild(cookie);
+            
+            setTimeout(() => {
+                cookie.remove();
+            }, 1500);
+        }
+
+        // Add CSS for animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes floatUp {
+                0% {
+                    transform: translateY(0) scale(1);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateY(-100vh) scale(0.5);
+                    opacity: 0;
+                }
+            }
+            
+            @keyframes cookieFloat {
+                0% {
+                    transform: translate(-50%, -50%) scale(1);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translate(-50%, -150px) scale(0.5);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Slider functionality
+        let scrollAmount = 0;
+        const scrollStep = 310; // card width + gap
+        
+        if (prevBtn && nextBtn && catsSlider) {
+            prevBtn.addEventListener('click', () => {
+                catsSlider.scrollBy({
+                    left: -scrollStep,
+                    behavior: 'smooth'
+                });
+            });
+            
+            nextBtn.addEventListener('click', () => {
+                catsSlider.scrollBy({
+                    left: scrollStep,
+                    behavior: 'smooth'
+                });
+            });
+        }
+
+        // Contact form submission
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('email').value;
+                const message = document.getElementById('message').value;
+                
+                // In a real app, you would send this data to a server
+                console.log('Contact form submitted:', { email, message });
+                
+                // Show success message
+                showMessage('Thank you! We\'ll meow back to you soon! 😺', 'success');
+                
+                // Reset form
+                this.reset();
+                
+                // Form animation
+                this.style.transform = 'translateY(-5px)';
+                setTimeout(() => {
+                    this.style.transform = 'translateY(0)';
+                }, 300);
+            });
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId.startsWith('#')) {
+                    const targetSection = document.querySelector(targetId);
+                    if (targetSection) {
+                        window.scrollTo({
+                            top: targetSection.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Cat card hover effects
+        document.querySelectorAll('.cat-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                const avatar = this.querySelector('.cat-avatar');
+                avatar.style.animation = 'pulse 1s infinite';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                const avatar = this.querySelector('.cat-avatar');
+                avatar.style.animation = 'pulse 3s infinite';
+            });
+        });
+
+        // Animated title change
+        const originalTitle = document.title;
+        const cuteTitles = [
+            "😻 Cute Cats Universe",
+            "🐱 Meow-tastic Website",
+            "🌸 Pink Cat Paradise",
+            "🎀 Purrfectly Cute",
+            "🐾 Cat Lovers Heaven"
+        ];
+        
+        let titleIndex = 0;
+        setInterval(() => {
+            document.title = cuteTitles[titleIndex];
+            titleIndex = (titleIndex + 1) % cuteTitles.length;
+        }, 3000);
+
+        // Random cat facts in console
+        const catFacts = [
+            "🐱 Fact: Cats have 230 bones!",
+            "😸 Fact: A cat's purr vibrates at 25-150 Hz!",
+            "😻 Fact: Cats can jump up to 6 times their height!",
+            "🐾 Fact: Cats have 32 muscles in each ear!",
+            "🎀 Fact: A group of kittens is called a kindle!"
+        ];
+        
+        setInterval(() => {
+            const randomFact = catFacts[Math.floor(Math.random() * catFacts.length)];
+            console.log(`%c${randomFact}`, 'color: #e75480; font-weight: bold;');
+        }, 15000);
+    </script>
+</body>
+</html>
